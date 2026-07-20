@@ -5,6 +5,7 @@ Langchain
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import GoogleGenerativeAI
+from langchain_ollama import ChatOllama
 
 load_dotenv()
 
@@ -34,10 +35,11 @@ From 1970 to 2026, Buffett presided as the chairman and largest shareholder of B
         template=summary_template,
     )
 
-    llm = GoogleGenerativeAI(model="gemini-flash-latest", temperature=0.7)
+    # llm = GoogleGenerativeAI(model="gemini-flash-latest", temperature=0.7)
+    llm = ChatOllama(model="gpt-oss", temperature=0.7)
     chain = summary_prompt | llm
     response = chain.invoke(input={"info": information})
-    print(response)
+    print(response.content)
 
 if __name__ == "__main__":
     main()
