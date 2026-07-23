@@ -82,7 +82,7 @@ def run_agent(question: str):
                 "Pass the exact price returned from get_product_price to apply_discount - DO NOT pass a made-up price.\n"
                 "3. NEVER calculate the discount yourself. "
                 "You MUST call apply_discount tool to get the final price after discount.\n"
-                "4. If the user doesn't specify discounrt tier, "
+                "4. If the user doesn't specify discount tier, "
                 "ask them which tier to use - DO NOT assume a default tier.\n"
             )
         ),
@@ -128,4 +128,4 @@ def run_agent(question: str):
 if __name__ == "__main__":
     print("Welcome to the LangChain Agent Loop with Tool Calling!")
     print()
-    result = run_agent("What is the price of a keyboard with a silver tier discount?")
+    result = run_agent("What is the price of a mouse with a platinum tier discount?")
